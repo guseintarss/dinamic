@@ -1,4 +1,56 @@
+```
+# Compressed files
+*.zip
+
+# Environment files
+.env
+.env.local
+*.env.*
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Editors
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
 __pycache__/
 *.pyc
-*.compiled
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+.env
+.env.local
+.env.*
+.mypy_cache/
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+dist/
+build/
+target/
+.gradle/
+julia-*/
+zig*/
+
+# System files
 .DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.out
+*.exe
+*.dll
+*.so
+*.a
+*.class
+
+# Original rules preserved
+*.log
+```

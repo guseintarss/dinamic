@@ -3,20 +3,27 @@
 }
 
 .dynamic-island-content {
-    background-color: rgba(20, 20, 22, 0.92);
+    background: linear-gradient(135deg, rgba(30, 30, 40, 0.95), rgba(20, 20, 28, 0.92));
     color: white;
     border-radius: 32px;
     spacing: 12px;
     padding: 8px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: background-color 0.2s ease;
+}
+
+.dynamic-island-content:hover {
+    background: linear-gradient(135deg, rgba(35, 35, 45, 0.95), rgba(25, 25, 33, 0.92));
+    border-color: rgba(255, 255, 255, 0.18);
 }
 
 .dynamic-island-clock {
     font-size: 1.15em;
-    font-weight: 600;
-    color: white;
+    font-weight: 700;
+    color: #ffffff;
     text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .dynamic-island-compact-notification,
@@ -37,8 +44,9 @@
 }
 
 .dynamic-island-cover-art {
-    border-radius: 12px;
+    border-radius: 16px;
     background-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 .dynamic-island-controls {
@@ -47,25 +55,32 @@
 
 .dynamic-island-tabs {
     spacing: 6px;
-    padding: 2px 0;
+    padding: 4px 0;
 }
 
 .dynamic-island-tab {
     background-color: rgba(255, 255, 255, 0.08);
     border-radius: 10px;
-    padding: 3px 12px;
+    padding: 4px 14px;
     font-size: 0.85em;
+    font-weight: 500;
     color: #c8c8c8;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
 }
 
 .dynamic-island-tab:hover {
     background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.08);
 }
 
 .dynamic-island-tab-active,
 .dynamic-island-tab-active:hover {
     background-color: rgba(255, 255, 255, 0.28);
+    border-color: rgba(255, 255, 255, 0.2);
     color: white;
+    box-shadow: 0 2px 12px rgba(255, 255, 255, 0.12);
 }
 
 .dynamic-island-indicator {
@@ -87,21 +102,30 @@
     font-weight: bold;
     font-size: 1.1em;
     color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .dynamic-island-track-artist {
     font-size: 0.9em;
-    color: #a0a0a0;
+    color: #b0b0b0;
 }
 
 .dynamic-island-button {
-    background-color: transparent;
+    background-color: rgba(255, 255, 255, 0.08);
     border-radius: 50%;
     padding: 8px;
+    transition: all 0.15s ease;
 }
 
 .dynamic-island-button:hover {
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.dynamic-island-button:active {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(0.95);
 }
 
 .dynamic-island-timer-ring {
@@ -133,12 +157,16 @@
 
 .dynamic-island-clipboard-entry {
     background-color: rgba(255, 255, 255, 0.06);
-    border-radius: 8px;
-    padding: 4px 8px;
+    border-radius: 10px;
+    padding: 6px 10px;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
 }
 
 .dynamic-island-clipboard-entry:hover {
     background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.08);
 }
 
 .dynamic-island-clipboard-text {
@@ -262,10 +290,13 @@
     background-color: transparent;
     border-radius: 12px;
     padding: 4px;
+    transition: all 0.15s ease;
 }
 
 .dynamic-island-jarvis-close:hover {
     background-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.08);
+    transform: scale(1.05);
 }
 
 .dynamic-island-jarvis-response {
@@ -280,15 +311,21 @@
 .dynamic-island-jarvis-btn {
     background-color: rgba(255, 255, 255, 0.08);
     border-radius: 10px;
-    padding: 5px 12px;
+    padding: 6px 14px;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
 }
 
 .dynamic-island-jarvis-btn:hover {
     background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.08);
 }
 
 .dynamic-island-jarvis-btn:active {
     background-color: rgba(255, 255, 255, 0.26);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: scale(0.97);
 }
 
 .dynamic-island-jarvis-btn-content {
