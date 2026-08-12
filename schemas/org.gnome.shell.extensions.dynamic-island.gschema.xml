@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="dynamic-island">
+  <schema id="org.gnome.shell.extensions.dynamic-island" path="/org/gnome/shell/extensions/dynamic-island/">
+    <key name="enable-mpris" type="b">
+      <default>true</default>
+      <summary>Enable MPRIS module</summary>
+    </key>
+    <key name="enable-notifications" type="b">
+      <default>true</default>
+      <summary>Enable Notifications module</summary>
+    </key>
+    <key name="enable-privacy" type="b">
+      <default>true</default>
+      <summary>Enable Privacy indicators</summary>
+    </key>
+    <key name="enable-timer" type="b">
+      <default>true</default>
+      <summary>Timer in the island (started by clicking the island)</summary>
+    </key>
+
+    <key name="enable-clipboard" type="b">
+      <default>true</default>
+      <summary>Clipboard history (text and screenshots) in the expanded island</summary>
+    </key>
+    <key name="enable-jarvis" type="b">
+      <default>true</default>
+      <summary>Jarvis voice assistant (Ева) state and responses in the island</summary>
+    </key>
+    <key name="volume-in-island" type="b">
+      <default>false</default>
+      <summary>Show volume OSD in the island instead of the system widget</summary>
+    </key>
+    <key name="island-size" type="i">
+      <default>100</default>
+      <summary>Island size (percentage)</summary>
+      <range min="50" max="150" />
+    </key>
+    <key name="island-width" type="i">
+      <default>150</default>
+      <summary>Island width in pixels</summary>
+      <range min="60" max="400" />
+    </key>
+    <key name="island-height" type="i">
+      <default>36</default>
+      <summary>Island height in pixels</summary>
+      <range min="26" max="100" />
+    </key>
+    <key name="animation-speed" type="i">
+      <default>100</default>
+      <summary>Animation speed (percentage)</summary>
+      <range min="50" max="200" />
+    </key>
+    <key name="hide-fullscreen" type="b">
+      <default>true</default>
+      <summary>Auto-hide on fullscreen windows</summary>
+    </key>
+    <key name="vertical-offset" type="i">
+      <default>0</default>
+      <summary>Vertical offset in pixels</summary>
+    </key>
+  </schema>
+</schemalist>

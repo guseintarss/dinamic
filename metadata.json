@@ -1,0 +1,9 @@
+{
+  "name": "Dynamic Island",
+  "description": "Replicates Apple's Dynamic Island behavior and animations for GNOME Shell.",
+  "uuid": "dynamic-island@example.local",
+  "shell-version": ["50"],
+  "url": "https://github.com/example/dynamic-island",
+  "settings-schema": "org.gnome.shell.extensions.dynamic-island",
+  "version": 1
+}

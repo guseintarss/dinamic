@@ -1,0 +1,296 @@
+.dynamic-island-container {
+    /* Invisible wrapper — the pill carries the visual style */
+}
+
+.dynamic-island-content {
+    background-color: rgba(20, 20, 22, 0.92);
+    color: white;
+    border-radius: 32px;
+    spacing: 12px;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.dynamic-island-clock {
+    font-size: 1.15em;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+}
+
+.dynamic-island-compact-notification,
+.dynamic-island-compact-timer,
+.dynamic-island-compact-osd,
+.dynamic-island-controls {
+    spacing: 8px;
+}
+
+.dynamic-island-mpris-compact {
+    spacing: 8px;
+    min-width: 0;
+}
+
+.dynamic-island-mpris-expanded {
+    spacing: 16px;
+    padding: 8px 4px;
+}
+
+.dynamic-island-cover-art {
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.dynamic-island-controls {
+    spacing: 10px;
+}
+
+.dynamic-island-tabs {
+    spacing: 6px;
+    padding: 2px 0;
+}
+
+.dynamic-island-tab {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 3px 12px;
+    font-size: 0.85em;
+    color: #c8c8c8;
+}
+
+.dynamic-island-tab:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.dynamic-island-tab-active,
+.dynamic-island-tab-active:hover {
+    background-color: rgba(255, 255, 255, 0.28);
+    color: white;
+}
+
+.dynamic-island-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    margin: 0 4px;
+}
+
+.dynamic-island-indicator-mic {
+    background-color: #FF9500; /* Orange */
+}
+
+.dynamic-island-indicator-cam {
+    background-color: #4CD964; /* Green */
+}
+
+.dynamic-island-track-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: white;
+}
+
+.dynamic-island-track-artist {
+    font-size: 0.9em;
+    color: #a0a0a0;
+}
+
+.dynamic-island-button {
+    background-color: transparent;
+    border-radius: 50%;
+    padding: 8px;
+}
+
+.dynamic-island-button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.dynamic-island-timer-ring {
+    color: white;
+}
+
+.dynamic-island-osd-bar {
+    width: 56px; /* keep in sync with OSD_BAR_WIDTH in modules/osd.js */
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    height: 8px;
+}
+
+.dynamic-island-osd-bar-fill {
+    background-color: white;
+    border-radius: 4px;
+    height: 8px;
+}
+
+.dynamic-island-clipboard {
+    spacing: 4px;
+}
+
+.dynamic-island-clipboard-title {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: #a0a0a0;
+}
+
+.dynamic-island-clipboard-entry {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    padding: 4px 8px;
+}
+
+.dynamic-island-clipboard-entry:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.dynamic-island-clipboard-text {
+    color: white;
+    font-size: 0.9em;
+}
+
+.dynamic-island-clipboard-image {
+    border-radius: 6px;
+}
+
+/* ============================================================
+   Jarvis Assistant (Ева) — модуль
+   ============================================================ */
+
+.dynamic-island-compact-jarvis {
+    spacing: 8px;
+    min-width: 0;
+}
+
+/* Мини-«пилюля» волны и точек — слоистый вид внутри острова */
+.dynamic-island-jarvis-wave {
+    spacing: 3px;
+    padding: 4px 7px;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.dynamic-island-jarvis-bar {
+    width: 4px;
+    border-radius: 2px;
+    background-color: #66ffc0;
+    box-shadow: 0 0 6px 1px rgba(51, 255, 158, 0.55);
+}
+
+.dynamic-island-jarvis-compact-speaking .dynamic-island-jarvis-bar {
+    background-color: #ff7a96;
+    box-shadow: 0 0 6px 1px rgba(255, 59, 107, 0.55);
+}
+
+.dynamic-island-jarvis-dots {
+    spacing: 4px;
+    padding: 4px 8px;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.dynamic-island-jarvis-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 4px;
+    background-color: #ffcf6b;
+    box-shadow: 0 0 6px 1px rgba(255, 176, 32, 0.5);
+}
+
+.dynamic-island-jarvis-status {
+    font-size: 0.95em;
+    font-weight: 600;
+    color: white;
+}
+
+/* Развёрнутый вид */
+.dynamic-island-jarvis-expanded {
+    spacing: 10px;
+    padding: 2px 4px;
+    min-width: 330px;
+    max-width: 440px;
+}
+
+.dynamic-island-jarvis-header {
+    spacing: 8px;
+}
+
+.dynamic-island-jarvis-state-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 5px;
+    background-color: #666666;
+}
+
+.dynamic-island-jarvis-state-offline {
+    background-color: #666666;
+}
+
+.dynamic-island-jarvis-state-idle {
+    background-color: #2fd8ff;
+    box-shadow: 0 0 8px 2px rgba(47, 216, 255, 0.55);
+}
+
+.dynamic-island-jarvis-state-listening {
+    background-color: #33ff9e;
+    box-shadow: 0 0 8px 2px rgba(51, 255, 158, 0.6);
+}
+
+.dynamic-island-jarvis-state-thinking {
+    background-color: #ffb020;
+    box-shadow: 0 0 8px 2px rgba(255, 176, 32, 0.6);
+}
+
+.dynamic-island-jarvis-state-speaking {
+    background-color: #ff3b6b;
+    box-shadow: 0 0 8px 2px rgba(255, 59, 107, 0.6);
+}
+
+.dynamic-island-jarvis-state-paused {
+    background-color: #a0a0a0;
+}
+
+.dynamic-island-jarvis-title {
+    font-weight: 700;
+    font-size: 1.05em;
+    color: white;
+}
+
+.dynamic-island-jarvis-time {
+    font-size: 0.8em;
+    color: #9a9a9a;
+}
+
+.dynamic-island-jarvis-close {
+    background-color: transparent;
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.dynamic-island-jarvis-close:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.dynamic-island-jarvis-response {
+    font-size: 0.95em;
+    color: white;
+}
+
+.dynamic-island-jarvis-footer {
+    spacing: 8px;
+}
+
+.dynamic-island-jarvis-btn {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 5px 12px;
+}
+
+.dynamic-island-jarvis-btn:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.dynamic-island-jarvis-btn:active {
+    background-color: rgba(255, 255, 255, 0.26);
+}
+
+.dynamic-island-jarvis-btn-content {
+    spacing: 6px;
+}
