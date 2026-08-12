@@ -113,7 +113,7 @@ export class MprisModule {
     _buildExpandedUI() {
         this._expandedBox = new St.BoxLayout({
             style_class: 'dynamic-island-mpris-expanded',
-            vertical: false,
+            vertical: true,
             x_expand: true,
             y_expand: true,
             y_align: Clutter.ActorAlign.CENTER,
@@ -121,8 +121,17 @@ export class MprisModule {
         });
         this._expandedBox._moduleId = 'mpris';
 
-        this._coverArt = new St.Icon({ icon_size: 96, style_class: 'dynamic-island-cover-art' });
-        this._infoBox = new St.BoxLayout({ vertical: true, x_expand: true });
+        // Верхняя строка: обложка + информация + контролы
+        const topRow = new St.BoxLayout({
+            vertical: false,
+            x_expand: true,
+            y_expand: true,
+            spacing: 14,
+        });
+
+        this._coverArt = new St.Icon({ icon_size: 86, style_class: 'dynamic-island-cover-art' });
+        this._infoBox = new St.BoxLayout({ vertical: true, x_expand: true, y_align: Clutter.ActorAlign.CENTER });
+        
         this._titleLabel = new St.Label({
             style_class: 'dynamic-island-track-title',
             text: 'No media',
@@ -141,7 +150,7 @@ export class MprisModule {
         this._infoBox.add_child(this._titleLabel);
         this._infoBox.add_child(this._artistLabel);
 
-        this._controlsBox = new St.BoxLayout({ style_class: 'dynamic-island-controls', x_align: Clutter.ActorAlign.END });
+        this._controlsBox = new St.BoxLayout({ style_class: 'dynamic-island-controls', x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.CENTER });
         this._prevBtn = this._createButton('media-skip-backward-symbolic', () => this._proxy?.PreviousRemote());
         this._playBtn = this._createButton('media-playback-start-symbolic', () => this._proxy?.PlayPauseRemote());
         this._nextBtn = this._createButton('media-skip-forward-symbolic', () => this._proxy?.NextRemote());
@@ -150,11 +159,50 @@ export class MprisModule {
         this._controlsBox.add_child(this._playBtn);
         this._controlsBox.add_child(this._nextBtn);
 
-        this._expandedBox.add_child(this._coverArt);
-        this._expandedBox.add_child(this._infoBox);
-        this._expandedBox.add_child(this._controlsBox);
+        topRow.add_child(this._coverArt);
+        topRow.add_child(this._infoBox);
+        topRow.add_child(this._controlsBox);
+
+        // Прогресс-бар и временные метки
+        this._progressContainer = new St.BoxLayout({
+            style_class: 'dynamic-island-progress-container',
+            x_expand: true,
+        });
+        
+        this._progressBar = new St.BoxLayout({
+            style_class: 'dynamic-island-progress-bar',
+            x_expand: true,
+        });
+        
+        this._progressFill = new St.BoxLayout({
+            style_class: 'dynamic-island-progress-fill',
+            width: 0,
+        });
+        
+        this._timeLabels = new St.BoxLayout({
+            style_class: 'dynamic-island-time-labels',
+            x_expand: true,
+        });
+        
+        this._currentTimeLabel = new St.Label({ text: '0:00' });
+        this._durationLabel = new St.Label({ text: '0:00' });
+        
+        this._timeLabels.add_child(this._currentTimeLabel);
+        this._timeLabels.add_child(new St.Label({ text: ' • ', x_expand: true, x_align: Clutter.ActorAlign.CENTER }));
+        this._timeLabels.add_child(this._durationLabel);
+        
+        this._progressBar.add_child(this._progressFill);
+        this._progressContainer.add_child(this._progressBar);
+        this._progressContainer.add_child(this._timeLabels);
+
+        this._expandedBox.add_child(topRow);
+        this._expandedBox.add_child(this._progressContainer);
 
         this._island.addExpandedChild(this._expandedBox);
+        
+        this._currentPosition = 0;
+        this._duration = 0;
+        this._updateProgressId = 0;
     }
 
     _createButton(iconName, callback) {
@@ -284,6 +332,32 @@ export class MprisModule {
         const isPlaying = status === 'Playing';
         this._playBtn.child.icon_name = isPlaying ? 'media-playback-pause-symbolic' : 'media-playback-start-symbolic';
 
+        // Обновление прогресс-бара
+        try {
+            const positionUs = this._proxy.Position; // микросекунды
+            const lengthUs = dictGet(metadata, 'mpris:length');
+            
+            if (positionUs !== undefined && positionUs !== null) {
+                this._currentPosition = Math.floor(positionUs / 1000000); // секунды
+            }
+            
+            if (lengthUs !== undefined && lengthUs !== null) {
+                this._duration = Math.floor(lengthUs.unpack ? lengthUs.unpack() / 1000000 : lengthUs / 1000000);
+            }
+            
+            this._updateProgress();
+            
+            // Запускаем обновление прогресса только если играет
+            if (isPlaying && !this._updateProgressId) {
+                this._updateProgressId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, this._updateProgress.bind(this));
+            } else if (!isPlaying && this._updateProgressId) {
+                GLib.source_remove(this._updateProgressId);
+                this._updateProgressId = 0;
+            }
+        } catch (e) {
+            console.debug('[DynamicIsland] MPRIS position update error:', e.message);
+        }
+
         const artUrl = toStr(dictGet(metadata, 'mpris:artUrl'));
         if (artUrl) {
             if (artUrl.startsWith('file://')) {
@@ -312,6 +386,49 @@ export class MprisModule {
             this._island._setSlotOccupied('mpris', false);
             this._island._onContentLost('mpris');
         }
+    }
+
+    _updateProgress() {
+        if (!this._progressFill || this._duration <= 0) {
+            if (!this._proxy || toStr(this._proxy.PlaybackStatus) !== 'Playing')
+                return;
+            // Пытаемся получить позицию ещё раз
+            try {
+                const positionUs = this._proxy.Position;
+                if (positionUs !== undefined && positionUs !== null) {
+                    this._currentPosition = Math.floor(positionUs / 1000000);
+                }
+            } catch (e) {
+                return;
+            }
+        }
+
+        // Ограничиваем позицию длительностью
+        const position = Math.min(this._currentPosition, this._duration);
+        const progressPercent = (position / this._duration) * 100;
+
+        // Обновляем ширину прогресс-бара
+        if (this._progressFill) {
+            this._progressFill.width = Math.max(0, Math.min(progressPercent, 100));
+        }
+
+        // Форматируем время
+        if (this._currentTimeLabel && this._durationLabel) {
+            this._currentTimeLabel.text = this._formatTime(position);
+            this._durationLabel.text = this._formatTime(this._duration);
+        }
+
+        // Продолжаем обновление если играет
+        return isPlaying;
+    }
+
+    _formatTime(seconds) {
+        if (seconds === undefined || seconds === null || isNaN(seconds)) {
+            return '0:00';
+        }
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
     }
 
     _coverCachePath(url) {
