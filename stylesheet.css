@@ -1,181 +1,237 @@
+/* ============================================================
+   Dynamic Island Extension — Обновлённый дизайн
+   Минимализм с интерактивными элементами
+   ============================================================ */
+
 .dynamic-island-container {
-    /* Invisible wrapper — the pill carries the visual style */
+    /* Невидимый контейнер — стили на pill */
 }
 
 .dynamic-island-content {
-    background: linear-gradient(135deg, rgba(30, 30, 40, 0.95), rgba(20, 20, 28, 0.92));
-    color: white;
-    border-radius: 32px;
-    spacing: 12px;
-    padding: 8px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    transition: background-color 0.2s ease;
+    background: linear-gradient(180deg, 
+        rgba(45, 45, 55, 0.92) 0%, 
+        rgba(35, 35, 45, 0.94) 100%);
+    color: #ffffff;
+    border-radius: 36px;
+    spacing: 10px;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+        0 4px 24px rgba(0, 0, 0, 0.35),
+        0 1px 3px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: 
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .dynamic-island-content:hover {
-    background: linear-gradient(135deg, rgba(35, 35, 45, 0.95), rgba(25, 25, 33, 0.92));
-    border-color: rgba(255, 255, 255, 0.18);
+    background: linear-gradient(180deg, 
+        rgba(50, 50, 62, 0.94) 0%, 
+        rgba(40, 40, 52, 0.96) 100%);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 
+        0 6px 28px rgba(0, 0, 0, 0.4),
+        0 2px 6px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .dynamic-island-clock {
-    font-size: 1.15em;
-    font-weight: 700;
-    color: #ffffff;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #f0f0f0;
     text-align: center;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
+/* Компактные модули */
 .dynamic-island-compact-notification,
 .dynamic-island-compact-timer,
 .dynamic-island-compact-osd,
-.dynamic-island-controls {
+.dynamic-island-controls,
+.dynamic-island-mpris-compact {
     spacing: 8px;
 }
 
 .dynamic-island-mpris-compact {
-    spacing: 8px;
     min-width: 0;
 }
 
+/* Развёрнутый MPRIS */
 .dynamic-island-mpris-expanded {
-    spacing: 16px;
-    padding: 8px 4px;
+    spacing: 14px;
+    padding: 6px 4px;
 }
 
 .dynamic-island-cover-art {
-    border-radius: 16px;
-    background-color: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .dynamic-island-controls {
-    spacing: 10px;
+    spacing: 8px;
 }
 
+/* Вкладки */
 .dynamic-island-tabs {
-    spacing: 6px;
-    padding: 4px 0;
+    spacing: 5px;
+    padding: 3px 0;
 }
 
 .dynamic-island-tab {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 4px 14px;
-    font-size: 0.85em;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 0.82em;
     font-weight: 500;
-    color: #c8c8c8;
-    transition: all 0.15s ease;
+    color: #b8b8b8;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
     border: 1px solid transparent;
 }
 
 .dynamic-island-tab:hover {
-    background-color: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .dynamic-island-tab-active,
 .dynamic-island-tab-active:hover {
-    background-color: rgba(255, 255, 255, 0.28);
-    border-color: rgba(255, 255, 255, 0.2);
-    color: white;
-    box-shadow: 0 2px 12px rgba(255, 255, 255, 0.12);
+    background: linear-gradient(135deg, 
+        rgba(100, 150, 255, 0.25) 0%, 
+        rgba(120, 140, 255, 0.2) 100%);
+    border-color: rgba(120, 160, 255, 0.3);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(100, 150, 255, 0.2);
 }
 
+/* Индикаторы активности */
 .dynamic-island-indicator {
-    width: 8px;
-    height: 8px;
-    border-radius: 4px;
-    margin: 0 4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 3.5px;
+    margin: 0 3px;
+    transition: all 0.2s ease;
 }
 
 .dynamic-island-indicator-mic {
-    background-color: #FF9500; /* Orange */
+    background: linear-gradient(135deg, #FF9F43 0%, #FF7E3D 100%);
+    box-shadow: 0 0 8px rgba(255, 159, 67, 0.5);
 }
 
 .dynamic-island-indicator-cam {
-    background-color: #4CD964; /* Green */
+    background: linear-gradient(135deg, #26DE81 0%, #20BF6B 100%);
+    box-shadow: 0 0 8px rgba(38, 222, 129, 0.5);
 }
 
+.dynamic-island-indicator-notification {
+    background: linear-gradient(135deg, #FD79A8 0%, #E84393 100%);
+    box-shadow: 0 0 8px rgba(253, 121, 168, 0.5);
+}
+
+.dynamic-island-indicator-recording {
+    background: linear-gradient(135deg, #FF6B6B 0%, #EE5A5A 100%);
+    box-shadow: 0 0 8px rgba(255, 107, 107, 0.5);
+}
+
+/* Тексты треков */
 .dynamic-island-track-title {
-    font-weight: bold;
-    font-size: 1.1em;
-    color: white;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+    font-size: 1.05em;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .dynamic-island-track-artist {
-    font-size: 0.9em;
-    color: #b0b0b0;
+    font-size: 0.88em;
+    color: #a5a5a5;
+    font-weight: 400;
 }
 
+/* Кнопки управления */
 .dynamic-island-button {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-radius: 50%;
-    padding: 8px;
-    transition: all 0.15s ease;
-}
-
-.dynamic-island-button:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
-    transform: scale(1.05);
-}
-
-.dynamic-island-button:active {
-    background-color: rgba(255, 255, 255, 0.3);
-    transform: scale(0.95);
-}
-
-.dynamic-island-timer-ring {
-    color: white;
-}
-
-.dynamic-island-osd-bar {
-    width: 56px; /* keep in sync with OSD_BAR_WIDTH in modules/osd.js */
-    background-color: rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
-    height: 8px;
-}
-
-.dynamic-island-osd-bar-fill {
-    background-color: white;
-    border-radius: 4px;
-    height: 8px;
-}
-
-.dynamic-island-clipboard {
-    spacing: 4px;
-}
-
-.dynamic-island-clipboard-title {
-    font-size: 0.85em;
-    font-weight: 600;
-    color: #a0a0a0;
-}
-
-.dynamic-island-clipboard-entry {
     background-color: rgba(255, 255, 255, 0.06);
-    border-radius: 10px;
-    padding: 6px 10px;
-    transition: all 0.15s ease;
+    border-radius: 50%;
+    padding: 7px;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
     border: 1px solid transparent;
 }
 
-.dynamic-island-clipboard-entry:hover {
-    background-color: rgba(255, 255, 255, 0.14);
+.dynamic-island-button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
     border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transform: scale(1.08);
+}
+
+.dynamic-island-button:active {
+    background-color: rgba(255, 255, 255, 0.25);
+    transform: scale(0.92);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Таймер */
+.dynamic-island-timer-ring {
+    color: #ffffff;
+}
+
+/* OSD бары */
+.dynamic-island-osd-bar {
+    width: 52px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+    height: 6px;
+    overflow: hidden;
+}
+
+.dynamic-island-osd-bar-fill {
+    background: linear-gradient(90deg, #74B9FF 0%, #0984E3 100%);
+    border-radius: 3px;
+    height: 6px;
+    transition: width 0.2s ease;
+}
+
+/* Буфер обмена */
+.dynamic-island-clipboard {
+    spacing: 5px;
+}
+
+.dynamic-island-clipboard-title {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #959595;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dynamic-island-clipboard-entry {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 5px 9px;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+    max-width: 280px;
+}
+
+.dynamic-island-clipboard-entry:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 
 .dynamic-island-clipboard-text {
-    color: white;
-    font-size: 0.9em;
+    color: #e8e8e8;
+    font-size: 0.85em;
 }
 
 .dynamic-island-clipboard-image {
     border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* ============================================================
@@ -183,151 +239,269 @@
    ============================================================ */
 
 .dynamic-island-compact-jarvis {
-    spacing: 8px;
+    spacing: 7px;
     min-width: 0;
 }
 
-/* Мини-«пилюля» волны и точек — слоистый вид внутри острова */
 .dynamic-island-jarvis-wave {
     spacing: 3px;
-    padding: 4px 7px;
-    border-radius: 9px;
-    background-color: rgba(255, 255, 255, 0.07);
+    padding: 3px 6px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
 }
 
 .dynamic-island-jarvis-bar {
-    width: 4px;
+    width: 3px;
     border-radius: 2px;
-    background-color: #66ffc0;
-    box-shadow: 0 0 6px 1px rgba(51, 255, 158, 0.55);
+    background: linear-gradient(180deg, #66FFC0 0%, #33FF9E 100%);
+    box-shadow: 0 0 5px rgba(51, 255, 158, 0.4);
 }
 
 .dynamic-island-jarvis-compact-speaking .dynamic-island-jarvis-bar {
-    background-color: #ff7a96;
-    box-shadow: 0 0 6px 1px rgba(255, 59, 107, 0.55);
+    background: linear-gradient(180deg, #FF7A96 0%, #FF3B6B 100%);
+    box-shadow: 0 0 5px rgba(255, 59, 107, 0.4);
 }
 
 .dynamic-island-jarvis-dots {
     spacing: 4px;
-    padding: 4px 8px;
-    border-radius: 9px;
-    background-color: rgba(255, 255, 255, 0.07);
+    padding: 3px 7px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
 }
 
 .dynamic-island-jarvis-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 4px;
-    background-color: #ffcf6b;
-    box-shadow: 0 0 6px 1px rgba(255, 176, 32, 0.5);
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #FFCF6B 0%, #FFB020 100%);
+    box-shadow: 0 0 5px rgba(255, 176, 32, 0.4);
 }
 
 .dynamic-island-jarvis-status {
-    font-size: 0.95em;
+    font-size: 0.9em;
     font-weight: 600;
-    color: white;
+    color: #ffffff;
 }
 
-/* Развёрнутый вид */
 .dynamic-island-jarvis-expanded {
-    spacing: 10px;
+    spacing: 9px;
     padding: 2px 4px;
-    min-width: 330px;
-    max-width: 440px;
+    min-width: 320px;
+    max-width: 420px;
 }
 
 .dynamic-island-jarvis-header {
-    spacing: 8px;
+    spacing: 7px;
 }
 
 .dynamic-island-jarvis-state-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 5px;
-    background-color: #666666;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: #555555;
+    transition: all 0.2s ease;
 }
 
 .dynamic-island-jarvis-state-offline {
-    background-color: #666666;
+    background-color: #555555;
+    box-shadow: none;
 }
 
 .dynamic-island-jarvis-state-idle {
-    background-color: #2fd8ff;
-    box-shadow: 0 0 8px 2px rgba(47, 216, 255, 0.55);
+    background: linear-gradient(135deg, #2FD8FF 0%, #00B4D8 100%);
+    box-shadow: 0 0 7px rgba(47, 216, 255, 0.45);
 }
 
 .dynamic-island-jarvis-state-listening {
-    background-color: #33ff9e;
-    box-shadow: 0 0 8px 2px rgba(51, 255, 158, 0.6);
+    background: linear-gradient(135deg, #33FF9E 0%, #20BF6B 100%);
+    box-shadow: 0 0 7px rgba(51, 255, 158, 0.5);
 }
 
 .dynamic-island-jarvis-state-thinking {
-    background-color: #ffb020;
-    box-shadow: 0 0 8px 2px rgba(255, 176, 32, 0.6);
+    background: linear-gradient(135deg, #FFB020 0%, #F0932B 100%);
+    box-shadow: 0 0 7px rgba(255, 176, 32, 0.5);
 }
 
 .dynamic-island-jarvis-state-speaking {
-    background-color: #ff3b6b;
-    box-shadow: 0 0 8px 2px rgba(255, 59, 107, 0.6);
+    background: linear-gradient(135deg, #FF3B6B 0%, #E84393 100%);
+    box-shadow: 0 0 7px rgba(255, 59, 107, 0.5);
 }
 
 .dynamic-island-jarvis-state-paused {
-    background-color: #a0a0a0;
+    background-color: #888888;
+    box-shadow: none;
 }
 
 .dynamic-island-jarvis-title {
-    font-weight: 700;
-    font-size: 1.05em;
-    color: white;
+    font-weight: 600;
+    font-size: 1em;
+    color: #ffffff;
 }
 
 .dynamic-island-jarvis-time {
-    font-size: 0.8em;
-    color: #9a9a9a;
+    font-size: 0.78em;
+    color: #8a8a8a;
 }
 
 .dynamic-island-jarvis-close {
     background-color: transparent;
-    border-radius: 12px;
-    padding: 4px;
+    border-radius: 10px;
+    padding: 3px;
     transition: all 0.15s ease;
 }
 
 .dynamic-island-jarvis-close:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     transform: scale(1.05);
 }
 
 .dynamic-island-jarvis-response {
-    font-size: 0.95em;
-    color: white;
+    font-size: 0.9em;
+    color: #e5e5e5;
+    line-height: 1.4;
 }
 
 .dynamic-island-jarvis-footer {
-    spacing: 8px;
+    spacing: 7px;
 }
 
 .dynamic-island-jarvis-btn {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 6px 14px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 9px;
+    padding: 5px 12px;
     transition: all 0.15s ease;
     border: 1px solid transparent;
 }
 
 .dynamic-island-jarvis-btn:hover {
-    background-color: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 
 .dynamic-island-jarvis-btn:active {
-    background-color: rgba(255, 255, 255, 0.26);
-    border-color: rgba(255, 255, 255, 0.15);
-    transform: scale(0.97);
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: scale(0.96);
 }
 
 .dynamic-island-jarvis-btn-content {
+    spacing: 5px;
+}
+
+/* ============================================================
+   Прогресс-бар для MPRIS
+   ============================================================ */
+
+.dynamic-island-progress-container {
     spacing: 6px;
+    padding-top: 4px;
+}
+
+.dynamic-island-progress-bar {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.dynamic-island-progress-fill {
+    height: 4px;
+    background: linear-gradient(90deg, #A29BFE 0%, #6C5CE7 100%);
+    border-radius: 2px;
+    transition: width 0.3s linear;
+}
+
+.dynamic-island-time-labels {
+    spacing: 8px;
+    font-size: 0.75em;
+    color: #888888;
+}
+
+/* ============================================================
+   Быстрые действия (Quick Actions)
+   ============================================================ */
+
+.dynamic-island-quick-actions {
+    spacing: 6px;
+    padding: 6px 8px;
+}
+
+.dynamic-island-quick-action-btn {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 6px 10px;
+    spacing: 6px;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+}
+
+.dynamic-island-quick-action-btn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.dynamic-island-quick-action-btn:active {
+    transform: translateY(0);
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dynamic-island-quick-action-icon {
+    icon-size: 16px;
+}
+
+.dynamic-island-quick-action-label {
+    font-size: 0.8em;
+    font-weight: 500;
+    color: #d0d0d0;
+}
+
+/* ============================================================
+   Режим "Не беспокоить"
+   ============================================================ */
+
+.dynamic-island-dnd-indicator {
+    background: linear-gradient(135deg, #A29BFE 0%, #6C5CE7 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(108, 92, 231, 0.5);
+}
+
+.dynamic-island-dnd-active .dynamic-island-content {
+    border-color: rgba(108, 92, 231, 0.4);
+    box-shadow: 
+        0 4px 24px rgba(108, 92, 231, 0.2),
+        0 1px 3px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(108, 92, 231, 0.1);
+}
+
+/* ============================================================
+   Анимации свайпа
+   ============================================================ */
+
+.dynamic-island-swipe-left,
+.dynamic-island-swipe-right {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   Уведомления с приоритетами
+   ============================================================ */
+
+.dynamic-island-notification-low {
+    opacity: 0.8;
+}
+
+.dynamic-island-notification-normal {
+    opacity: 1;
+}
+
+.dynamic-island-notification-critical {
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    background: linear-gradient(180deg, 
+        rgba(60, 40, 40, 0.95) 0%, 
+        rgba(50, 35, 35, 0.97) 100%);
 }
